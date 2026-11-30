@@ -13,6 +13,21 @@ import song12 from "./assets/song12.mp3"
 import song13 from "./assets/song13.mp3"
 import song14 from "./assets/song14.mp3"
 import song15 from "./assets/song15.mp3"
+import song16 from "./assets/song16.mp3"
+import song17 from "./assets/song17.mp3"
+import song18 from "./assets/song18.mp3"
+import song19 from "./assets/song19.mp3"
+import song20 from "./assets/song20.mp3"
+import song21 from "./assets/song21.mp3"
+import song22 from "./assets/song22.mp3"
+import song23 from "./assets/song23.mp3"
+import song24 from "./assets/song24.mp3"
+import song25 from "./assets/song25.mp3"
+import song26 from "./assets/song26.mp3"
+import song27 from "./assets/song27.mp3"
+import song28 from "./assets/song28.mp3"
+import song29 from "./assets/song29.mp3"
+import song30 from "./assets/song30.mp3"
 import image1 from "./assets/image1.jpg"
 import image2 from "./assets/image2.jpg"
 import image3 from "./assets/image3.jpg"
@@ -28,6 +43,21 @@ import image12 from "./assets/image12.jpg"
 import image13 from "./assets/image13.jpg"
 import image14 from "./assets/image14.jpg"
 import image15 from "./assets/image15.jpg"
+import image16 from "./assets/image16.jpg"
+import image17 from "./assets/image17.jpg"
+import image18 from "./assets/image18.jpg"
+import image19 from "./assets/image19.jpg"
+import image20 from "./assets/image20.jpg"
+import image21 from "./assets/image21.jpg"
+import image22 from "./assets/image22.webp"
+import image23 from "./assets/image23.webp"
+import image24 from "./assets/image24.jpg"
+import image25 from "./assets/image25.jpg"
+import image26 from "./assets/image26.jpg"
+import image27 from "./assets/image27.jpg"
+import image28 from "./assets/image28.jpg"
+import image29 from "./assets/image29.jpg"
+import image30 from "./assets/image30.png"
 
 
 
@@ -166,5 +196,140 @@ export const songsData = [
     category: "Punjabi",
     liked: false,
     singer: "Satinder Sartaj"
+  },
+  {
+    id: 16,
+    name: "High Rated Gabru",
+    song: song16,
+    image: image16,
+    category: "Punjabi",
+    liked: false,
+    singer: "Guru Randhawa"
+  },
+  {
+    id: 17,
+    name: "Believer",
+    song: song17,
+    image: image17,
+    category: "English",
+    liked: false,
+    singer: "Imagine Dragons"
+  },
+  {
+    id: 18,
+    name: "On Top",
+    song: song18,
+    image: image18,
+    category: "Punjabi",
+    liked: false,
+    singer: "Karan Aujla"
+  },
+  {
+    id: 19,
+    name: "Morni Banke",
+    song: song19,
+    image: image19,
+    category: "Bollywood",
+    liked: false,
+    singer: "Guru Randhawa, Neha Kakkar"
+  },
+  {
+    id: 20,
+    name: "Faded",
+    song: song20,
+    image: image20,
+    category: "English",
+    liked: false,
+    singer: "Alan Walker"
+  },
+  {
+    id: 21,
+    name: "Levitating",
+    song: song21,
+    image: image21,
+    category: "English",
+    liked: false,
+    singer: "Dua Lipa"
+  },
+  {
+    id: 22,
+    name: "Vanjhali Vaja",
+    song: song22,
+    image: image22,
+    category: "Punjabi",
+    liked: false,
+    singer: "Ammy Virk"
+  },
+  {
+    id: 23,
+    name: "Lungi Dance",
+    song: song23,
+    image: image23,
+    category: "Bollywood",
+    liked: false,
+    singer: "Yo Yo Honey Singh"
+  },
+  {
+    id: 24,
+    name: "Ghungroo",
+    song: song24,
+    image: image24,
+    category: "Bollywood",
+    liked: false,
+    singer: "Arijit Singh, Shilpa Rao"
+  },
+  {
+    id: 25,
+    name: "Badtameez Dil",
+    song: song25,
+    image: image25,
+    category: "Bollywood",
+    liked: false,
+    singer: "Benny Dayal, Shefali Alvares"
+  },
+  {
+    id: 26,
+    name: "Nashe Si Chadh Gyi",
+    song: song26,
+    image: image26,
+    category: "Bollywood",
+    liked: false,
+    singer: "Arijit Singh"
+  },
+  {
+    id: 27,
+    name: "Kar Gyi Chull",
+    song: song27,
+    image: image27,
+    category: "Bollywood",
+    liked: false,
+    singer: "Badshah, Fazilpuria, Sukriti Kakar, Neha Kakkar"
+  },
+  {
+    id: 28,
+    name: "Brown Rang",
+    song: song28,
+    image: image28,
+    category: "Punjabi",
+    liked: false,
+    singer: "Yo Yo Honey Singh"
+  },
+  {
+    id: 29,
+    name: "Blue Eyes",
+    song: song29,
+    image: image29,
+    category: "Punjabi",
+    liked: false,
+    singer: "Yo Yo Honey Singh"
+  },
+  {
+    id: 30,
+    name: "Shape of You",
+    song: song30,
+    image: image30,
+    category: "English",
+    liked: false,
+    singer: "Ed Sheeran"
   }
 ];

@@ -14,6 +14,18 @@ const UserContext = ({ children }) => {
             playsong()
         }
     }, [index])
+
+    useEffect(() => {
+        const playNextSong = () => {
+            setindex((prev) => (prev + 1) % songsData.length)
+        }
+
+        audioRef.current.addEventListener('ended', playNextSong)
+        return () => {
+            audioRef.current.removeEventListener('ended', playNextSong)
+        }
+    }, [])
+
     function playsong() {
         setplayingsong(true)
         audioRef.current.play()
