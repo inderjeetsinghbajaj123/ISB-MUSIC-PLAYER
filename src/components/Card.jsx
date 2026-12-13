@@ -28,9 +28,19 @@ const Card = ({ name, image, singer, songIndex }) => {
     >
       <div
         className="flex justify-start items-center gap-2.5 sm:gap-4 flex-1 min-w-0 h-full cursor-pointer group"
+        role="button"
+        tabIndex={0}
+        aria-label={`Play ${name} by ${singer}`}
         onClick={() => {
           setindex(songIndex);
           playsong();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setindex(songIndex);
+            playsong();
+          }
         }}
       >
         <div className="relative rounded-xl overflow-hidden flex-shrink-0 w-12 h-12 md:w-16 md:h-16 shadow-lg border border-white/10">
@@ -65,7 +75,8 @@ const Card = ({ name, image, singer, songIndex }) => {
             onClick={() => {
               dispatch(AddSong({ name, image, singer, songIndex }));
             }}
-            title="Add to Playlist"
+            aria-label={`Add ${name} to queue`}
+            title="Add to queue"
           >
             <MdPlaylistAdd className="text-lg md:text-xl" />
           </button>
@@ -75,7 +86,8 @@ const Card = ({ name, image, singer, songIndex }) => {
             onClick={() => {
               dispatch(RemoveSong(songIndex));
             }}
-            title="Remove from Playlist"
+            aria-label={`Remove ${name} from queue`}
+            title="Remove from queue"
           >
             <MdOutlinePlaylistRemove className="text-lg md:text-xl" />
           </button>
@@ -87,6 +99,7 @@ const Card = ({ name, image, singer, songIndex }) => {
             onClick={() => {
               dispatch(AddLiked({ name, image, singer, songIndex }));
             }}
+            aria-label={`Like ${name}`}
             title="Like Song"
           >
             <IoHeartOutline className="text-base md:text-lg" />
@@ -97,6 +110,7 @@ const Card = ({ name, image, singer, songIndex }) => {
             onClick={() => {
               dispatch(RemoveLiked(songIndex));
             }}
+            aria-label={`Unlike ${name}`}
             title="Unlike Song"
           >
             <IoHeartSharp className="text-base md:text-lg drop-shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
