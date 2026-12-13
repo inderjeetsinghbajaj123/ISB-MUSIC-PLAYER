@@ -2,10 +2,18 @@ import React, { createContext, useEffect, useRef, useState } from 'react'
 import { songsData } from '../content'
 export const datacontext = createContext()
 
+const getRandomNextIndex = (currentIndex) => {
+    if (songsData.length < 2) return currentIndex
+    const offset = 1 + Math.floor(Math.random() * (songsData.length - 1))
+    return (currentIndex + offset) % songsData.length
+}
+
 const UserContext = ({ children }) => {
     let audioRef = useRef(new Audio())
     const [index, setindex] = useState(0)
     const [playingsong, setplayingsong] = useState(false)
+    const [shuffle, setshuffle] = useState(false)
+    const [repeatMode, setrepeatMode] = useState('all')
 
     useEffect(() => {
         audioRef.current.src = songsData[index].song
@@ -16,15 +24,33 @@ const UserContext = ({ children }) => {
     }, [index])
 
     useEffect(() => {
-        const playNextSong = () => {
-            setindex((prev) => (prev + 1) % songsData.length)
+        const audio = audioRef.current
+        const handleEnded = () => {
+            if (repeatMode === 'one') {
+                audio.currentTime = 0
+                audio.play().catch((error) => {
+                    console.error('Failed to replay the current track.', error)
+                    setplayingsong(false)
+                })
+                return
+            }
+
+            if (repeatMode === 'off' && !shuffle && index === songsData.length - 1) {
+                setplayingsong(false)
+                return
+            }
+
+            setindex((currentIndex) => {
+                if (shuffle) return getRandomNextIndex(currentIndex)
+                return (currentIndex + 1) % songsData.length
+            })
         }
 
-        audioRef.current.addEventListener('ended', playNextSong)
+        audio.addEventListener('ended', handleEnded)
         return () => {
-            audioRef.current.removeEventListener('ended', playNextSong)
+            audio.removeEventListener('ended', handleEnded)
         }
-    }, [])
+    }, [audioRef, index, repeatMode, shuffle])
 
     function playsong() {
         setplayingsong(true)
@@ -35,8 +61,10 @@ const UserContext = ({ children }) => {
         audioRef.current.pause()
     }
     function nextsong() {
-        setindex((prev) => (prev + 1) % songsData.length)
-
+        setindex((currentIndex) => {
+            if (shuffle) return getRandomNextIndex(currentIndex)
+            return (currentIndex + 1) % songsData.length
+        })
     }
     function prevsong() {
         setindex((prev) => {
@@ -49,8 +77,21 @@ const UserContext = ({ children }) => {
 
     }
 
+    function toggleshuffle() {
+        setshuffle((enabled) => !enabled)
+    }
+
+    function cyclerepeatmode() {
+        setrepeatMode((mode) => {
+            if (mode === 'all') return 'one'
+            if (mode === 'one') return 'off'
+            return 'all'
+        })
+    }
+
     let value = {
-        nextsong, audioRef, playsong, prevsong, pausesong, playingsong, setplayingsong, index, setindex
+        nextsong, audioRef, playsong, prevsong, pausesong, playingsong, setplayingsong,
+        index, setindex, shuffle, toggleshuffle, repeatMode, cyclerepeatmode
     }
     return (
         <div>
